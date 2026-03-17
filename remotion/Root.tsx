@@ -44,6 +44,13 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={defaultProps}
+        // Dynamic dimensions for vertical/square
+        calculateMetadata={({ props }) => {
+          const ratio = (props as unknown as PromoVideoProps).aspectRatio ?? "16:9";
+          if (ratio === "9:16") return { width: 1080, height: 1920 };
+          if (ratio === "1:1") return { width: 1080, height: 1080 };
+          return { width: 1920, height: 1080 };
+        }}
       />
       <Composition
         id="PromoVideo720p"
@@ -53,6 +60,12 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
         defaultProps={defaultProps}
+        calculateMetadata={({ props }) => {
+          const ratio = (props as unknown as PromoVideoProps).aspectRatio ?? "16:9";
+          if (ratio === "9:16") return { width: 720, height: 1280 };
+          if (ratio === "1:1") return { width: 720, height: 720 };
+          return { width: 1280, height: 720 };
+        }}
       />
     </>
   );

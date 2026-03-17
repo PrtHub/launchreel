@@ -15,6 +15,11 @@ export default defineSchema({
     background: v.string(),
     audioTrack: v.optional(v.string()),
     deviceFrame: v.string(),
+    aspectRatio: v.optional(
+      v.union(v.literal("16:9"), v.literal("9:16"), v.literal("1:1"))
+    ),
+    captionStyle: v.optional(v.string()), // e.g., 'glass', 'neon', 'cyber', 'retro'
+    motionStyle: v.optional(v.string()), // e.g., 'smooth', 'energetic', 'elegant'
   }).index("by_user", ["userId"]),
 
   screenshots: defineTable({

@@ -14,31 +14,23 @@ import { CaptionOverlay } from "./CaptionOverlay";
 export function Scene({
   scene,
   deviceFrame,
+  captionStyle = "glass",
 }: {
   scene: SceneData;
   deviceFrame: string;
+  captionStyle?: string;
 }) {
   const frame = useCurrentFrame();
+  // Zoom removed as requested — static 1x scale
+  const zoomScale = 1;
+  const rotateX = 0;
+  const rotateY = 0;
+  const kbPanX = 0;
+  const kbPanY = 0;
+  const zoomOriginX = "50%";
+  const zoomOriginY = "50%";
 
-  // Smart zoom: if zoomX/zoomY are set, zoom into that point
-  const hasZoom = scene.zoomX !== undefined && scene.zoomY !== undefined;
-
-  const zoomScale = hasZoom
-    ? interpolate(frame, [30, SCENE_DURATION_FRAMES - 10], [1, 1.35], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.inOut(Easing.cubic),
-      })
-    : interpolate(frame, [0, SCENE_DURATION_FRAMES], [1, 1.05], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.inOut(Easing.cubic),
-      });
-
-  const zoomOriginX = hasZoom ? `${scene.zoomX}%` : "50%";
-  const zoomOriginY = hasZoom ? `${scene.zoomY}%` : "50%";
-
-  // Fade in
+  // Crisp fade-in
   const opacity = interpolate(frame, [0, 8], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -50,9 +42,9 @@ export function Scene({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        background: "#000",
       }}
     >
-      {/* Screenshot with zoom */}
       <div
         style={{
           position: "relative",
@@ -60,6 +52,7 @@ export function Scene({
           height: "100%",
           overflow: "hidden",
           opacity,
+          perspective: "1000px",
         }}
       >
         <Img
@@ -68,12 +61,11 @@ export function Scene({
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            transform: `scale(${zoomScale})`,
+            transform: `scale(${zoomScale}) translate(${kbPanX}%, ${kbPanY}%) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             transformOrigin: `${zoomOriginX} ${zoomOriginY}`,
           }}
         />
 
-        {/* Cursor animation */}
         {scene.cursorX !== undefined && scene.cursorY !== undefined && (
           <CursorAnimation
             targetX={scene.cursorX}
@@ -82,8 +74,7 @@ export function Scene({
           />
         )}
 
-        {/* Caption */}
-        <CaptionOverlay text={scene.caption} startFrame={0} />
+        <CaptionOverlay text={scene.caption} startFrame={0} style={captionStyle} />
       </div>
     </AbsoluteFill>
   );

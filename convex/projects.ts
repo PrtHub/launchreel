@@ -57,6 +57,11 @@ export const update = mutation({
     background: v.optional(v.string()),
     audioTrack: v.optional(v.string()),
     deviceFrame: v.optional(v.string()),
+    aspectRatio: v.optional(
+      v.union(v.literal("16:9"), v.literal("9:16"), v.literal("1:1"))
+    ),
+    captionStyle: v.optional(v.string()),
+    motionStyle: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const userId = await getAuthUserId(ctx);
@@ -68,12 +73,7 @@ export const update = mutation({
       throw new Error("Project not found");
     }
     const { id, ...fields } = args;
-    const updates: Record<string, string> = {};
-    if (fields.title !== undefined) updates.title = fields.title;
-    if (fields.background !== undefined) updates.background = fields.background;
-    if (fields.audioTrack !== undefined) updates.audioTrack = fields.audioTrack;
-    if (fields.deviceFrame !== undefined) updates.deviceFrame = fields.deviceFrame;
-    await ctx.db.patch(args.id, updates);
+    await ctx.db.patch(id, fields);
   },
 });
 

@@ -8,7 +8,18 @@ import os from "os";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { scenes, background, deviceFrame, watermark, resolution } = body;
+    const { 
+      scenes, 
+      background, 
+      deviceFrame, 
+      watermark, 
+      resolution, 
+      audioTrack, 
+      aspectRatio, 
+      title, 
+      captionStyle, 
+      motionStyle,
+    } = body;
 
     if (!scenes || scenes.length === 0) {
       return NextResponse.json(
@@ -36,6 +47,11 @@ export async function POST(req: NextRequest) {
         background,
         deviceFrame,
         watermark,
+        audioTrack,
+        aspectRatio,
+        title,
+        captionStyle,
+        motionStyle,
       },
     });
 
@@ -56,6 +72,11 @@ export async function POST(req: NextRequest) {
         background,
         deviceFrame,
         watermark,
+        audioTrack,
+        aspectRatio,
+        title,
+        captionStyle,
+        motionStyle,
       },
     });
 

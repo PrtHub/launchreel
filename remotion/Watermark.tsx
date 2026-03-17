@@ -5,13 +5,17 @@ export function Watermark() {
     <div
       style={{
         position: "absolute",
-        bottom: 16,
-        right: 20,
-        zIndex: 50,
+        bottom: 24,
+        right: 24,
+        zIndex: 100,
         display: "flex",
         alignItems: "center",
-        gap: 6,
-        opacity: 0.7,
+        gap: 10,
+        padding: "8px 14px",
+        background: "rgba(0,0,0,0.3)",
+        backdropFilter: "blur(10px)",
+        borderRadius: 12,
+        border: "1px solid rgba(255,255,255,0.1)",
       }}
     >
       <div
@@ -31,13 +35,14 @@ export function Watermark() {
       </div>
       <span
         style={{
-          fontFamily: "system-ui, -apple-system, sans-serif",
-          fontSize: 13,
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
+          fontSize: 12,
           fontWeight: 600,
-          color: "rgba(255,255,255,0.8)",
+          color: "rgba(255,255,255,0.7)",
+          letterSpacing: "0.02em",
         }}
       >
-        Made with LaunchReel.com
+        Made with LaunchReel
       </span>
     </div>
   );

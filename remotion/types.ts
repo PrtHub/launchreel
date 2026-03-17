@@ -12,7 +12,11 @@ export interface PromoVideoProps {
   background: string;
   deviceFrame: string;
   audioTrack?: string;
+  aspectRatio?: "16:9" | "9:16" | "1:1";
   watermark: boolean;
+  title?: string;
+  captionStyle?: string;
+  motionStyle?: string;
 }
 
 export const SCENE_DURATION_FRAMES = 90; // 3 seconds per scene at 30fps

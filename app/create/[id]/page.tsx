@@ -19,6 +19,7 @@ import {
   Music,
   Monitor,
   Smartphone,
+  Tablet,
   Download,
 } from "lucide-react";
 import { VideoPreview } from "../../../components/VideoPreview";
@@ -41,9 +42,12 @@ const BACKGROUNDS = [
 ];
 
 const DEVICE_FRAMES = [
+  { id: "macbook", label: "MacBook Pro", icon: Monitor },
+  { id: "ipad", label: "iPad Pro", icon: Tablet },
+  { id: "iphone", label: "iPhone 15", icon: Smartphone },
+  { id: "pixel", label: "Android (Pixel)", icon: Smartphone },
   { id: "safari", label: "Safari", icon: Monitor },
   { id: "chrome", label: "Chrome", icon: Monitor },
-  { id: "iphone", label: "iPhone", icon: Smartphone },
   { id: "none", label: "No Frame", icon: Monitor },
 ];
 
@@ -54,6 +58,32 @@ const AUDIO_TRACKS = [
   { id: "electronic-1", label: "Tech Future", duration: "0:15" },
   { id: "none", label: "No Audio", duration: "-" },
 ];
+
+const ASPECT_RATIOS = [
+  { id: "16:9", label: "Landscape", sub: "16:9", icon: Monitor },
+  { id: "9:16", label: "Vertical", sub: "9:16", icon: Smartphone },
+  { id: "1:1", label: "Square", sub: "1:1", icon: Smartphone },
+] as const;
+
+const CAPTION_STYLES = [
+  { id: "glass", label: "Glass Prism", desc: "Ultra-clean frosted look" },
+  { id: "neon", label: "Neon Glow", desc: "Vibrant glowing typography" },
+  { id: "cyber", label: "Cyberpunk", desc: "Digital glitch aesthetic" },
+  { id: "retro", label: "Vintage Mono", desc: "Classic typewriter feel" },
+];
+
+const MOTION_STYLES = [
+  { id: "smooth", label: "Smooth & Steady", desc: "Slow, elegant transitions" },
+  { id: "energetic", label: "High Energy", desc: "Punchy, fast-paced motion" },
+  { id: "elegant", label: "Modern Luxury", desc: "Subtle, high-end physics" },
+];
+
+const LOGO_POSITIONS = [
+  { id: "top-left", label: "Top Left" },
+  { id: "top-right", label: "Top Right" },
+  { id: "bottom-left", label: "Bottom Left" },
+  { id: "bottom-right", label: "Bottom Right" },
+] as const;
 
 export default function CreateProject() {
   const { isAuthenticated, isLoading } = useConvexAuth();
@@ -118,7 +148,7 @@ function EditorNav({ projectId }: { projectId: Id<"projects"> }) {
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/dashboard")}
-            className="text-text-secondary hover:text-text-primary hover:bg-white/[0.04] rounded-lg p-1.5 transition-all active:scale-[0.98] cursor-pointer"
+            className="text-text-secondary hover:text-text-primary hover:bg-white/4 rounded-lg p-1.5 transition-all active:scale-[0.98] cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -143,7 +173,7 @@ function EditorNav({ projectId }: { projectId: Id<"projects"> }) {
                   }
                   setEditing(false);
                 }}
-                className="bg-white/[0.05] border border-white/[0.1] focus:border-violet-500/40 rounded-lg px-3 py-1 text-text-primary text-sm outline-none transition-colors"
+                className="bg-white/5 border border-white/10 focus:border-violet-500/40 rounded-lg px-3 py-1 text-text-primary text-sm outline-none transition-colors"
               />
             </form>
           ) : (
@@ -159,7 +189,7 @@ function EditorNav({ projectId }: { projectId: Id<"projects"> }) {
           )}
         </div>
         <div className="flex items-center gap-2">
-          <span className="bg-white/[0.04] border border-white/[0.06] text-text-tertiary text-[11px] tracking-wider uppercase font-medium px-3 py-1 rounded-full">
+          <span className="bg-white/4 border border-white/6 text-text-tertiary text-[11px] tracking-wider uppercase font-medium px-3 py-1 rounded-full">
             {project?.status === "draft"
               ? "Draft"
               : project?.status === "rendering"
@@ -185,7 +215,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
               <div key={s.id} className="flex items-center">
                 {i > 0 && (
                   <div
-                    className={`w-8 sm:w-12 h-px mx-1 transition-colors ${isCompleted ? "bg-violet-500/50" : "bg-white/[0.06]"}`}
+                    className={`w-8 sm:w-12 h-px mx-1 transition-colors ${isCompleted ? "bg-violet-500/50" : "bg-white/6"}`}
                   />
                 )}
                 <div
@@ -286,8 +316,8 @@ function StepUpload({
         onClick={() => fileInputRef.current?.click()}
         className={`border border-dashed rounded-2xl p-14 text-center cursor-pointer transition-all duration-300 ${
           dragOver
-            ? "border-violet-500/50 bg-violet-500/[0.06]"
-            : "bg-white/[0.02] border-white/[0.1] hover:border-violet-500/30 hover:bg-violet-500/[0.03]"
+            ? "border-violet-500/50 bg-violet-500/6"
+            : "bg-white/2 border-white/10 hover:border-violet-500/30 hover:bg-violet-500/3"
         }`}
       >
         <input
@@ -356,7 +386,7 @@ function ScreenshotThumbnail({
   });
 
   return (
-    <div className="relative group bg-surface-1 border border-border-subtle rounded-xl overflow-hidden hover:ring-2 ring-violet-500/30 hover:scale-[1.02] transition-all duration-200">
+    <div className="aspect-video bg-white/3 rounded-2xl border border-white/8 overflow-hidden relative group shadow-2xl transition-all duration-700 hover:shadow-violet-500/5">
       <div className="aspect-video bg-surface-2 flex items-center justify-center">
         {url ? (
           <img
@@ -445,7 +475,7 @@ function StepStoryboard({
           />
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-text-tertiary tracking-[0.1em] uppercase mb-2.5">
+              <label className="block text-xs font-medium text-text-tertiary tracking-widest uppercase mb-2.5">
                 Caption Text
               </label>
               <input
@@ -457,7 +487,7 @@ function StepStoryboard({
                   })
                 }
                 placeholder='e.g. "Connect your database"'
-                className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-3 text-text-primary placeholder:text-text-tertiary outline-none focus:border-violet-500/40 focus:ring-2 focus:ring-violet-500/10 transition-all"
+                className="w-full bg-white/3 border border-white/8 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-tertiary outline-none focus:border-violet-500/40 focus:ring-2 focus:ring-violet-500/10 transition-all"
               />
               <p className="text-xs text-text-tertiary mt-2">
                 This text will pop up during this scene in the video.
@@ -488,7 +518,7 @@ function StepStoryboard({
       <div className="flex justify-between">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/[0.04] font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
+          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/4 font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
@@ -523,7 +553,7 @@ function ScreenshotTab({
   return (
     <button
       onClick={onClick}
-      className={`flex-shrink-0 w-24 rounded-xl overflow-hidden border transition-all cursor-pointer ${
+      className={`shrink-0 w-24 rounded-xl overflow-hidden border transition-all cursor-pointer ${
         isActive
           ? "border-violet-500 shadow-[0_0_12px_rgba(139,92,246,0.15)]"
           : "border-border-subtle hover:border-border-hover"
@@ -630,13 +660,31 @@ function StepStyle({
       <div>
         <h2 className="text-xl font-semibold text-text-primary tracking-tight">Styling</h2>
         <p className="text-text-secondary mt-1.5 text-[15px] leading-relaxed">
-          Choose a background, device frame, and audio track for your video.
+          Customize the look and feel of your promo video.
+        </p>
+      </div>
+
+      {/* Project Title / Branding */}
+      <div>
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
+          Project Branding
+        </h3>
+        <input
+          value={project.title}
+          onChange={(e) =>
+            void updateProject({ id: projectId, title: e.target.value })
+          }
+          className="w-full max-w-md bg-white/3 border border-white/8 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-tertiary outline-none focus:border-violet-500/40 focus:ring-2 focus:ring-violet-500/10 transition-all font-semibold text-lg"
+          placeholder="Enter project name..."
+        />
+        <p className="text-xs text-text-tertiary mt-2">
+          This title will appear in the high-end cinematic intro.
         </p>
       </div>
 
       {/* Background */}
       <div>
-        <h3 className="text-xs font-medium text-text-tertiary tracking-[0.1em] uppercase mb-4">
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
           Background
         </h3>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
@@ -655,7 +703,7 @@ function StepStyle({
                 }`}
               >
                 <div
-                  className={`h-16 bg-gradient-to-br ${bg.colors} flex items-center justify-center`}
+                  className={`h-16 bg-linear-to-br ${bg.colors} flex items-center justify-center`}
                 >
                   {isSelected && (
                     <div className="w-6 h-6 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
@@ -674,7 +722,7 @@ function StepStyle({
 
       {/* Device Frame */}
       <div>
-        <h3 className="text-xs font-medium text-text-tertiary tracking-[0.1em] uppercase mb-4">
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
           Device Frame
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -692,7 +740,7 @@ function StepStyle({
                 }
                 className={`flex items-center gap-3 p-4 rounded-xl border transition-all active:scale-[0.98] cursor-pointer ${
                   isSelected
-                    ? "bg-violet-500/[0.08] border-violet-500/25 text-violet-300"
+                    ? "bg-violet-500/8 border-violet-500/25 text-violet-300"
                     : "glass text-text-secondary hover:text-text-primary hover:border-border-hover"
                 }`}
               >
@@ -704,9 +752,118 @@ function StepStyle({
         </div>
       </div>
 
+      {/* Aspect Ratio */}
+      <div>
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
+          Format
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {ASPECT_RATIOS.map((ratio) => {
+            const Icon = ratio.icon;
+            const isSelected = (project.aspectRatio ?? "16:9") === ratio.id;
+            return (
+              <button
+                key={ratio.id}
+                onClick={() =>
+                  void updateProject({
+                    id: projectId,
+                    aspectRatio: ratio.id as "16:9" | "9:16" | "1:1",
+                  })
+                }
+                className={`flex items-center gap-3 p-4 rounded-xl border transition-all active:scale-[0.98] cursor-pointer ${
+                  isSelected
+                    ? "bg-violet-500/8 border-violet-500/25 text-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.1)]"
+                    : "glass text-text-secondary hover:text-text-primary hover:border-border-hover"
+                }`}
+              >
+                <div className={`p-2 rounded-lg ${isSelected ? "bg-violet-500/20" : "bg-white/3"}`}>
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <div className="text-sm font-semibold">{ratio.label}</div>
+                  <div className="text-[10px] opacity-60 tracking-wider font-medium">{ratio.sub}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Caption Style */}
+      <div>
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
+          Typography Style
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {CAPTION_STYLES.map((style) => {
+            const isSelected = (project.captionStyle ?? "glass") === style.id;
+            return (
+              <button
+                key={style.id}
+                onClick={() =>
+                  void updateProject({ id: projectId, captionStyle: style.id })
+                }
+                className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
+                  project.captionStyle === style.id
+                    ? "bg-violet-500/6 border-violet-500/30 ring-1 ring-violet-500/20"
+                    : "bg-white/3 border-white/8 hover:bg-white/5"
+                }`}
+              >
+                <div
+                  className={`text-sm font-semibold mb-1 ${
+                    isSelected ? "text-violet-300" : "text-text-primary"
+                  }`}
+                >
+                  {style.label}
+                </div>
+                <div className="text-[11px] text-text-tertiary leading-tight">
+                  {style.desc}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Motion Style */}
+      <div>
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
+          Motion Physics
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {MOTION_STYLES.map((style) => {
+            const isSelected = (project.motionStyle ?? "smooth") === style.id;
+            return (
+              <button
+                key={style.id}
+                onClick={() =>
+                  void updateProject({ id: projectId, motionStyle: style.id })
+                }
+                className={`text-left p-4 rounded-xl border transition-all active:scale-[0.98] cursor-pointer ${
+                  isSelected
+                    ? "bg-emerald-500/8 border-emerald-500/25 ring-1 ring-emerald-500/20"
+                    : "glass hover:border-border-hover"
+                }`}
+              >
+                <div
+                  className={`text-sm font-semibold mb-1 ${
+                    isSelected ? "text-emerald-400" : "text-text-primary"
+                  }`}
+                >
+                  {style.label}
+                </div>
+                <div className="text-[11px] text-text-tertiary leading-tight">
+                  {style.desc}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Audio Track */}
       <div>
-        <h3 className="text-xs font-medium text-text-tertiary tracking-[0.1em] uppercase mb-4">
+        <h3 className="text-xs font-medium text-text-tertiary tracking-widest uppercase mb-4">
           Audio Track
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -723,7 +880,7 @@ function StepStyle({
                 }
                 className={`flex items-center justify-between p-4 rounded-xl border transition-all active:scale-[0.98] cursor-pointer ${
                   isSelected
-                    ? "bg-violet-500/[0.06] border-violet-500/20"
+                    ? "bg-violet-500/6 border-violet-500/20"
                     : "glass hover:border-border-hover"
                 }`}
               >
@@ -755,7 +912,7 @@ function StepStyle({
       <div className="flex justify-between">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/[0.04] font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
+          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/4 font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
@@ -813,7 +970,7 @@ function StepPreview({
         };
       });
       const scenes = await Promise.all(scenePromises);
-
+      
       const response = await fetch("/api/render", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -823,6 +980,11 @@ function StepPreview({
           deviceFrame: project.deviceFrame,
           watermark: withWatermark,
           resolution,
+          audioTrack: project.audioTrack,
+          aspectRatio: project.aspectRatio,
+          title: project.title,
+          captionStyle: project.captionStyle,
+          motionStyle: project.motionStyle,
         }),
       });
 
@@ -862,6 +1024,9 @@ function StepPreview({
         screenshots={screenshots}
         background={project.background}
         deviceFrame={project.deviceFrame}
+        title={project.title}
+        captionStyle={project.captionStyle}
+        motionStyle={project.motionStyle}
       />
 
       {error && (
@@ -880,7 +1045,7 @@ function StepPreview({
           <button
             onClick={() => void handleExport("720p", true)}
             disabled={rendering !== null}
-            className="w-full flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.1] text-white font-medium py-2.5 rounded-xl transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 bg-white/6 hover:bg-white/10 text-white font-medium py-2.5 rounded-xl transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {rendering === "720p" ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -890,8 +1055,8 @@ function StepPreview({
             {rendering === "720p" ? "Rendering..." : "Export 720p"}
           </button>
         </div>
-        <div className="bg-violet-500/[0.04] border border-violet-500/15 rounded-2xl p-6 relative">
-          <div className="absolute -top-2.5 right-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-semibold tracking-wider uppercase px-3 py-0.5 rounded-full">
+        <div className="bg-violet-500/4 border border-violet-500/15 rounded-2xl p-6 relative">
+          <div className="absolute -top-2.5 right-4 bg-linear-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-semibold tracking-wider uppercase px-3 py-0.5 rounded-full">
             PRO
           </div>
           <h3 className="font-semibold text-text-primary mb-1">4K Export</h3>
@@ -916,7 +1081,7 @@ function StepPreview({
       <div className="flex justify-between">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/[0.04] font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
+          className="flex items-center gap-2 text-text-secondary hover:text-text-primary hover:bg-white/4 font-medium px-4 py-2.5 rounded-lg transition-all active:scale-[0.98] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
@@ -930,6 +1095,9 @@ function PreviewPlayer({
   screenshots,
   background,
   deviceFrame,
+  title,
+  captionStyle,
+  motionStyle,
 }: {
   screenshots: Array<{
     _id: string;
@@ -942,6 +1110,9 @@ function PreviewPlayer({
   }>;
   background: string;
   deviceFrame: string;
+  title: string;
+  captionStyle?: string;
+  motionStyle?: string;
 }) {
   // Resolve screenshot URLs
   const screenshotUrls = screenshots.map((ss) => ({
@@ -955,7 +1126,7 @@ function PreviewPlayer({
 
   if (!allLoaded) {
     return (
-      <div className="aspect-video bg-white/[0.03] animate-pulse rounded-2xl flex items-center justify-center">
+      <div className="aspect-video bg-white/3 animate-pulse rounded-2xl flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-violet-500 animate-spin" />
       </div>
     );
@@ -971,13 +1142,17 @@ function PreviewPlayer({
   }));
 
   return (
-    <div className="rounded-2xl ring-1 ring-white/[0.06] shadow-[0_16px_70px_rgba(0,0,0,0.4)] overflow-hidden">
+    <div className="rounded-2xl ring-1 ring-white/6 shadow-[0_16px_70px_rgba(0,0,0,0.4)] overflow-hidden">
       <VideoPreview
         scenes={scenes}
         background={background}
         deviceFrame={deviceFrame}
         watermark={true}
+        title={title}
+        captionStyle={captionStyle}
+        motionStyle={motionStyle}
       />
     </div>
   );
 }
+

@@ -11,6 +11,9 @@ interface VideoPreviewProps {
   background: string;
   deviceFrame: string;
   watermark: boolean;
+  title?: string;
+  captionStyle?: string;
+  motionStyle?: string;
 }
 
 export function VideoPreview({
@@ -18,6 +21,9 @@ export function VideoPreview({
   background,
   deviceFrame,
   watermark,
+  title,
+  captionStyle,
+  motionStyle,
 }: VideoPreviewProps) {
   if (scenes.length === 0) {
     return (
@@ -34,7 +40,7 @@ export function VideoPreview({
 
   return (
     <div className="relative">
-      <div className="rounded-2xl overflow-hidden ring-1 ring-white/[0.06] shadow-[0_16px_70px_rgba(0,0,0,0.4)]">
+      <div className="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-[0_16px_70px_rgba(0,0,0,0.4)]">
         <Player
           component={PromoVideo}
           inputProps={{
@@ -42,6 +48,9 @@ export function VideoPreview({
             background,
             deviceFrame,
             watermark,
+            title,
+            captionStyle,
+            motionStyle,
           }}
           durationInFrames={durationInFrames}
           fps={FPS}
